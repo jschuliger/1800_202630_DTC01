@@ -1,5 +1,5 @@
 // Import Firebase authentication tools
-import { logoutUser, onAuthReady } from "/src/authentication.js"; // Our function to log out the user
+import { logoutUser, onAuthReady } from "/src/authentication.js"; // Our function to log out the user\
 
 class SiteNavbar extends HTMLElement {
   constructor() {
@@ -15,10 +15,10 @@ class SiteNavbar extends HTMLElement {
                 <div class="container-fluid">
                     <a class="navbar-brand d-flex align-items-center" href="/">
                         <img
-                            src="src/svgs/logo2.svg"
+                            src="/svgs/logo2.svg"
                             alt="SaveSum Logo"
                             width="50"
-                            class="me-2 pb-2"
+                            class="me-2"
                         />
                         <span>SaveSum</span>
                     </a>

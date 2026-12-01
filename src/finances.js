@@ -115,7 +115,7 @@ async function displayTransactions(uid) {
                         href="#"
                       >
                         <img
-                          src="src/svgs/edit-icon.svg"
+                          src="/svgs/edit-icon.svg"
                           alt="Edit"
                           width="25"
                           class="pb-1"
@@ -128,7 +128,7 @@ async function displayTransactions(uid) {
                         href="#"
                       >
                         <img
-                          src="src/svgs/delete-icon.svg"
+                          src="/svgs/delete-icon.svg"
                           alt="Delete"
                           width="25"
                           class="pb-1"
