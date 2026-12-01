@@ -12,6 +12,7 @@ import {
   collection,
   getDocs,
   addDoc,
+  deleteDoc,
   serverTimestamp,
 } from "firebase/firestore";
 
@@ -107,19 +108,48 @@ async function displayTransactions(uid) {
                   </div>
                   <div class="align-items-center d-flex flex-nowrap" style="float: right; color: ${color}; font-weight: medium; font-size: 1.5rem;">
                       ${sign}$${((item.amount ?? 0) / 100).toFixed(2)}
+                      <a
+                        class="edit-btn btn rounded-pill py-2 fw-semibold"
+                        data-id="${item.id}"
+                        data-type="${item.type}"
+                        href="#"
+                      >
+                        <img
+                          src="src/svgs/edit-icon.svg"
+                          alt="Edit"
+                          width="25"
+                          class="pb-1"
+                        />
+                      </a>
+                                            <a
+                        class="deleteBtn btn rounded-pill py-2 fw-semibold"
+                        data-id="${item.id}"
+                        data-type="${item.type}"
+                        href="#"
+                      >
+                        <img
+                          src="src/svgs/delete-icon.svg"
+                          alt="Delete"
+                          width="25"
+                          class="pb-1"
+                        />
+                      </a>
                   </div>
               </div>
           `;
       })
       .join("");
-    container.querySelectorAll(".transaction-item").forEach((transaction) => {
-      transaction.addEventListener("click", () => {
-        const id = transaction.dataset.id;
-        const type = transaction.dataset.type;
+    container.querySelectorAll(".edit-btn").forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+
+        const id = btn.dataset.id;
+        const type = btn.dataset.type;
 
         if (type === "income") {
           window.location.href = `editIncome.html?id=${id}`;
         }
+
         if (type === "expense") {
           window.location.href = `editExpense.html?id=${id}`;
         }
@@ -129,4 +159,33 @@ async function displayTransactions(uid) {
     console.error("Error fetching transactions:", error);
     container.innerHTML = "<p>Failed to load transactions.</p>";
   }
+  container.querySelectorAll(".deleteBtn").forEach((btn) => {
+    btn.addEventListener("click", async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+
+      const id = btn.dataset.id;
+      const type = btn.dataset.type;
+
+      const confirmed = confirm(
+        "Are you sure you want to delete this transaction?",
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        const collectionName = type === "income" ? "incomes" : "expenses";
+
+        await deleteDoc(doc(db, "users", currentUser.uid, collectionName, id));
+
+        // Refresh transaction list
+        displayTransactions(currentUser.uid);
+      } catch (error) {
+        console.error("Error deleting transaction:", error);
+        alert("Failed to delete transaction.");
+      }
+    });
+  });
 }
