@@ -142,3 +142,9 @@
   border-color: var(--secondary) !important;
   box-shadow: 0 0 0 0.2rem rgba(22, 163, 74, 0.2) !important;
 }
+
+donut-chart {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
