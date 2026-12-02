@@ -1,20 +1,13 @@
+//--------------------------------------------------------------
+// Custom global JS code (shared with all pages in app)
+//--------------------------------------------------------------
+
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap";
 import { onAuthReady } from "/src/authentication.js";
 import { db } from "./firebaseConfig.js";
 import "./styles/style.css";
-import {
-  doc,
-  onSnapshot,
-  getDoc,
-  setDoc,
-  arrayUnion,
-  arrayRemove,
-  collection,
-  getDocs,
-  addDoc,
-  serverTimestamp,
-} from "firebase/firestore";
+import { collection, getDocs } from "firebase/firestore";
 
 //--------------------------------------------------------------
 // If you have custom global styles, import them as well:
@@ -22,7 +15,8 @@ import {
 import "/src/styles/style.css";
 
 //--------------------------------------------------------------
-// Custom global JS code (shared with all pages)can go here.
+// Authentication & App Initialization
+// Redirect unauthenticated users and load dashboard data
 //--------------------------------------------------------------
 
 let currentUser = null;
@@ -43,10 +37,15 @@ onAuthReady(function (user) {
 // Format money to display with cents
 const formatMoney = (amount) => `$${(amount / 100).toFixed(2)}`;
 
-// Clickable month navigation
+//--------------------------------------------------------------
+// Date & Month Navigation
+// Controls the selected month displayed on the dashboard in Overview and Finances
+//--------------------------------------------------------------
+
 let currentDate = new Date();
 currentDate.setDate(1);
 
+// Displays the currently selected month and year.
 function displayMonth() {
   const monthElement = document.getElementById("month");
 
@@ -70,7 +69,8 @@ function displayMonth() {
 }
 displayMonth();
 
-
+// Handles left/right month navigation
+// and refreshes dashboard data.
 function switchMonth() {
   const leftArrow = document.getElementById("left-arrow");
   const rightArrow = document.getElementById("right-arrow");
@@ -103,7 +103,7 @@ function switchMonth() {
 }
 switchMonth();
 
-// Checks the month
+// Returns true if transaction date is in selected month
 function isInSelectedMonth(item) {
   if (!item.date) return false;
   const [year, month] = item.date.split("-").map(Number);
@@ -124,7 +124,22 @@ function mobileMenu() {
 }
 mobileMenu();
 
-// Returns an array of incomes or expenses dicts
+// Returns true if transaction occured on or before selected month
+function isUpToSelectedMonth(item) {
+  if (!item.date) return false;
+
+  const [year, month] = item.date.split("-").map(Number);
+
+  const itemDate = new Date(year, month - 1);
+  const selectedDate = new Date(
+    currentDate.getFullYear(),
+    currentDate.getMonth(),
+  );
+
+  return itemDate <= selectedDate;
+}
+
+// Returns an array of incomes or expenses dicts from current user's collection
 async function getData(type = "incomes") {
   if (!currentUser) return [];
   try {
@@ -241,25 +256,41 @@ async function setDonutChart(type = "incomes") {
   }
 }
 
+function updateNetWorthDisplay(element, amount) {
+  const sign = amount >= 0 ? "+" : "-";
+
+  element.textContent = `${sign}$${Math.abs(amount / 100).toFixed(2)}`;
+
+  element.classList.toggle("text-success", amount >= 0);
+  element.classList.toggle("text-danger", amount < 0);
+}
+
 // Set all inital values for accordion dropdown menu
 async function setValues() {
   const netWorth = document.getElementById("net-worth");
+  const cumulativeNetWorth = document.getElementById("cumulative-net-worth");
   const accordionIncomes = document.getElementById("accordion-incomes");
   const accordionExpenses = document.getElementById("accordion-expenses");
   const incomesBody = document.getElementById("accordion-incomes-body");
   const expensesBody = document.getElementById("accordion-expenses-body");
 
   // Not on Overview page
-if (!netWorth) {
-  return;
-}
+  if (!netWorth) {
+    return;
+  }
 
+  // Retrieve transaction data from firestore
   let incomeData = await getData("incomes");
   let expenseData = await getData("expenses");
+
+  const cumulativeIncomeData = incomeData.filter(isUpToSelectedMonth);
+
+  const cumulativeExpenseData = expenseData.filter(isUpToSelectedMonth);
 
   incomeData = incomeData.filter(isInSelectedMonth);
   expenseData = expenseData.filter(isInSelectedMonth);
 
+  // Calculate Monthly Net Worth
   let netIncome = 0;
   incomeData.forEach((income) => {
     netIncome += income.amount;
@@ -269,11 +300,30 @@ if (!netWorth) {
   expenseData.forEach((expense) => {
     netExpense += expense.amount;
   });
+
   let netWorthAmount = netIncome - netExpense;
-  // Set net worth amount
 
-  netWorth.textContent = `$${(netWorthAmount / 100).toFixed(2)}`;
+  // Calculate Cumulative Net Worth
+  let cumulativeIncome = 0;
+  cumulativeIncomeData.forEach((income) => {
+    cumulativeIncome += income.amount;
+  });
 
+  let cumulativeExpense = 0;
+  cumulativeExpenseData.forEach((expense) => {
+    cumulativeExpense += expense.amount;
+  });
+
+  const cumulativeNetWorthAmount = cumulativeIncome - cumulativeExpense;
+
+  // Update Cumulative Net worth display
+  if (cumulativeNetWorth) {
+    updateNetWorthDisplay(cumulativeNetWorth, cumulativeNetWorthAmount);
+  }
+  // Update Net worth display
+  updateNetWorthDisplay(netWorth, netWorthAmount);
+
+  // Guard condition
   if (
     !accordionIncomes ||
     !accordionExpenses ||
@@ -282,10 +332,11 @@ if (!netWorth) {
   ) {
     return;
   }
-
+  // Update accordion summaries
   accordionIncomes.textContent = `$${(netIncome / 100).toFixed(2)}`;
   accordionExpenses.textContent = `$${(netExpense / 100).toFixed(2)}`;
 
+  // Generate category breakdowns
   const totalIncomeByCategory = incomeData.reduce((accumulator, item) => {
     let { category, amount } = item;
     if (!accumulator[category]) {

@@ -9,11 +9,11 @@
       rel="stylesheet"
     />
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
-    <script type="module" crossorigin src="/assets/overview-qTatyZ8P.js"></script>
+    <script type="module" crossorigin src="/assets/overview-CcvZ3H4j.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/firebaseConfig-CBRbET56.js">
     <link rel="modulepreload" crossorigin href="/assets/bootstrap.esm-DaEkWMWd.js">
     <link rel="modulepreload" crossorigin href="/assets/authentication-B-awVUYD.js">
-    <link rel="modulepreload" crossorigin href="/assets/app-C_D7bz1h.js">
+    <link rel="modulepreload" crossorigin href="/assets/app-hXQaE_0j.js">
     <link rel="modulepreload" crossorigin href="/assets/side-navbar-ClUECaIb.js">
     <link rel="stylesheet" crossorigin href="/assets/bootstrap-DBkz-poX.css">
     <link rel="stylesheet" crossorigin href="/assets/style-CxxrH3HY.css">
@@ -67,8 +67,24 @@
               </svg>
             </div>
           </div>
-          <div class="d-flex justify-content-center mt-3">
-            <p style="font-size: 4em" class="m-0 fw-bold text-primary" id="net-worth">$000.00</p>
+          <div class="d-flex flex-column align-items-center mt-3">
+            <p
+              id="cumulative-net-worth"
+              class="m-0 fw-bold text-primary"
+              style="font-size: 3.5rem;"
+            >
+              $0.00
+            </p>
+            <div class="align-items-center d-flex gap-2">
+              <p
+                id="net-worth"
+                class="m-0 fw-semibold text-success"
+                style="font-size: 1.75rem;"
+              >
+                $0.00
+              </p>
+              <p class="m-0 text-muted">this month</p>
+            </div>
           </div>
           <!-- Donut chart and buttons -->
           <donut-chart class="mx-auto"></donut-chart>

@@ -100,9 +100,9 @@ async function displayTransactions(uid) {
         return `
               <div class="transaction-item ${bgColor} d-flex justify-content-between" data-id="${item.id}" data-type="${item.type}" style="border-bottom: 1px solid #ccc; padding: 8px 20px; margin: 0px; cursor: pointer;">
                   <div>
-                      <div class="d-flex">
+                      <div class="d-flex align-items-center">
                           <p style="margin: 0 8px 0 0; font-size: 1.3rem; font-weight: bold;">${item.description || "Untitled"}</p>
-                          <p style="margin: 0px; font-size: 1.3rem;">(${item.category || "Uncategorized"})</p>
+                          <p style="margin: 0px; font-size: 1rem;">(${item.category || "Uncategorized"})</p>
                       </div>
                       <p style="margin: 0px">${displayDate}</p>
                   </div>
