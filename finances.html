@@ -61,14 +61,24 @@
               </svg>
             </div>
           </div>
-          <div class="d-flex justify-content-center mt-3">
+          <div class="d-flex flex-column align-items-center mt-3">
             <p
-              style="font-size: 4em"
+              id="cumulative-net-worth"
               class="m-0 fw-bold text-primary"
-              id="net-worth"
+              style="font-size: 3.5rem;"
             >
-              $000.00
+              $0.00
             </p>
+            <div class="align-items-center d-flex gap-2">
+              <p
+                id="net-worth"
+                class="m-0 fw-semibold text-success"
+                style="font-size: 1.75rem;"
+              >
+                $0.00
+              </p>
+              <p class="m-0 text-muted">this month</p>
+            </div>
           </div>
           <donut-chart
             class="d-none d-md-flex justify-content-center"
