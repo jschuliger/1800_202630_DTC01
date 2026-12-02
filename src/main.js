@@ -1,10 +1,40 @@
-// import 'bootstrap/dist/css/bootstrap.min.css';
-// import 'bootstrap';
-
-// If you have custom global styles, import them as well:
-// import '../styles/style.css';
-
-function sayHello() {
-
+import { onAuthReady } from "/src/authentication.js";
+import { db } from "./firebaseConfig.js";
+import { doc, onSnapshot } from "firebase/firestore";
+function showName() {
+  onAuthReady(function (user) {
+    // console.log(user.displayName);
+    if (user) {
+      const name = document.getElementById("name-goes-here");
+      const nameInFirebase = user.displayName || user.email;
+      name.textContent = nameInFirebase;
+    } else {
+      console.log("User not logged in.");
+    }
+  });
 }
-// document.addEventListener('DOMContentLoaded', sayHello);
+showName();
+
+// Function to read the quote of the day from Firestore
+function readQuote(day) {
+  const quoteDocRef = doc(db, "quotes", day); // Get a reference to the document
+
+  onSnapshot(
+    quoteDocRef,
+    (docSnap) => {
+      // Listen for real-time updates
+      if (docSnap.exists()) {
+        //Document existence check
+        document.getElementById("quote-goes-here").innerHTML =
+          docSnap.data().quote;
+      } else {
+        console.log("No such document!");
+      }
+    },
+    (error) => {
+      //Listener/system error
+      console.error("Error listening to document: ", error);
+    },
+  );
+}
+readQuote("monday");

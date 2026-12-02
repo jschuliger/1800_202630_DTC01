@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Overview</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1"></script>
+    <script type="module" crossorigin src="/assets/overview-CcvZ3H4j.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/firebaseConfig-CBRbET56.js">
+    <link rel="modulepreload" crossorigin href="/assets/bootstrap.esm-DaEkWMWd.js">
+    <link rel="modulepreload" crossorigin href="/assets/authentication-B-awVUYD.js">
+    <link rel="modulepreload" crossorigin href="/assets/app-hXQaE_0j.js">
+    <link rel="modulepreload" crossorigin href="/assets/side-navbar-ClUECaIb.js">
+    <link rel="stylesheet" crossorigin href="/assets/bootstrap-DBkz-poX.css">
+    <link rel="stylesheet" crossorigin href="/assets/style-CxxrH3HY.css">
+  </head>
+  <body>
+    <div class="d-md-flex">
+      <!-- Side navbar / Hamburger menu -->
+      <side-navbar></side-navbar>
+      <!-- Desktop view (main without accordion dropdowns, and larger income/expense view) -->
+      <div class="d-flex w-100">
+        <!-- Overview title, month, net worth, graph, and mobile-only accordion dropdowns -->
+        <main class="p-5 d-flex flex-column flex-md-wrap w-100">
+          <div class="d-flex flex-column align-items-center">
+            <!-- Overview title and month change -->
+            <h1 style="font-size: 3em" class="fw-bold text-primary">Overview</h1>
+            <div class="d-flex align-items-center mt-5 gap-3">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="currentColor"
+                class="text-primary"
+                style="cursor: pointer"
+                id="left-arrow"
+              >
+                <path
+                  d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                />
+              </svg>
+              <p
+                class="mb-0 fw-bold text-primary bg-accent border border-success-subtle rounded-pill py-1"
+                id="month"
+                style="font-size: 1.4em; width: 190px; text-align: center"
+              >
+                month
+              </p>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                height="24px"
+                viewBox="0 -960 960 960"
+                width="24px"
+                fill="currentColor"
+                class="text-primary"
+                style="transform: rotate(180deg); cursor: pointer"
+                id="right-arrow"
+              >
+                <path
+                  d="M560-240 320-480l240-240 56 56-184 184 184 184-56 56Z"
+                />
+              </svg>
+            </div>
+          </div>
+          <div class="d-flex flex-column align-items-center mt-3">
+            <p
+              id="cumulative-net-worth"
+              class="m-0 fw-bold text-primary"
+              style="font-size: 3.5rem;"
+            >
+              $0.00
+            </p>
+            <div class="align-items-center d-flex gap-2">
+              <p
+                id="net-worth"
+                class="m-0 fw-semibold text-success"
+                style="font-size: 1.75rem;"
+              >
+                $0.00
+              </p>
+              <p class="m-0 text-muted">this month</p>
+            </div>
+          </div>
+          <!-- Donut chart and buttons -->
+          <donut-chart class="mx-auto"></donut-chart>
+          <!-- Accordion menu -->
+          <accordion-menu></accordion-menu>
+        </main>
+      </div>
+    </div>
+    <div class="d-flex justify-content-center">
+      <a class="btn btn-theme-solid rounded-pill px-4 py-2 fw-semibold shadow-sm mb-4" href="addTransaction.html">
+        + Add Transaction
+      </a>
+    </div>
+
+  </body>
+</html>

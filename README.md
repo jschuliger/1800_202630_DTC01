@@ -1,23 +1,24 @@
-# Elmo Hikes
-
+# SaveSum: Financial Tracker
 
 ## Overview
-Elmo Hikes is a client-side JavaScript web application that helps users discover and explore hiking trails. The app displays a curated list of hike trails, each with details such as name, location, difficulty, and an image. Users can browse the list and mark their favorite trails for easy access later.
+
+SaveSum is a client-side JavaScript web application that helps users track their money in a safe a secure place. Users can create personal portfolios where they can add, edit, and categorize incomes and expenses. The app displays a simple, clear list of added incomes and expenses and generates graphs to represent past, current, and projected savings. Users can create multiple portfolios, set spending limits, and receive spending notifications all in one place.
 
 Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
 
 ---
 
-
 ## Features
 
-- Browse a list of curated hiking trails with images and details
-- Mark and unmark trails as favorites
-- View a personalized list of favorite hikes
-- Responsive design for desktop and mobile
+- Add, edit, and categorize incomes and expenditures
+- View a numerical summary of incomes and expenses over a specified period.
+- View a graphical summary of incomes and expenses over a specified period.
+- Set spending limits over a specified period
+- Set personalized notifications and reminders for set limits
+- Navigate a calendar of past incomes and expenses
+- Responsive design for mobile-first, and desktop users
 
 ---
-
 
 ## Technologies Used
 
@@ -25,9 +26,9 @@ Developed for the COMP 1800 course, this project applies User-Centred Design pra
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Backend**: Firebase for hosting
 - **Database**: Firestore
+- **Libraries**: Chart.js
 
 ---
-
 
 ## Usage
 
@@ -39,49 +40,70 @@ To run the application locally:
 4.  Open your browser and visit the local address shown in your terminal (usually `http://localhost:5173` or similar).
 
 Once the application is running:
-
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+1.  Sign up or log in to SaveSum.
+2.  Add a transaction to get started.
+3.  View your transactions in a simple manner.
 
 ---
 
-
 ## Project Structure
-
 ```
-elmo-hikes/
+
+1800_202630_DTC01/
 ├── src/
-│   ├── main.js
-├── styles/
-│   └── style.css
+│   ├── components/
+│   │   ├── accordion-menu.js
+│   │   ├── donut-chart.js
+│   │   ├── side-navbar.js
+│   │   ├── site-footer.js
+│   │   └── site-navbar.js
+│   ├── styles/
+│   │   └── style.css
+│   ├── addExpense.js
+│   ├── addIncome.js
+│   ├── addTransaction.js
+│   ├── app.js
+│   ├── authentication.js
+│   ├── editExpense.js
+│   ├── editIncome.js
+│   ├── expenses.js
+│   ├── finances.js
+│   ├── firebaseConfig.js
+│   ├── loginSignup.js
+│   └── main.js
 ├── public/
-├── images/
+├── addTransaction.html
+├── editExpense.html
+├── editIncome.html
+├── expenses.html
+├── finances.html
 ├── index.html
+├── login.html
+├── overview.html
 ├── package.json
 ├── README.md
 ```
 
 ---
 
-
 ## Contributors
-- **Your Name** - BCIT CST Student with a passion for outdoor adventures and user-friendly applications. Fun fact: Loves solving Rubik's Cubes in under a minute.
-- **Teammate Name** - BCIT CST Student, Frontend enthusiast with a knack for creative design. Fun fact: Has a collection of over 50 houseplants.
+
+- **Griffin** - BCIT CST Student with a passion for everything cats and volleyball. Interests also include motorcycling and music.
+- **Jeremy** - BCIT CST Student with a goal to mix technology and art. Enjoys getting outside whenever he can.
+- **Yann** - BCIT CST Student with a passion for Basketball.
 
 ---
 
-
 ## Acknowledgments
-
-- Trail data and images are for demonstration purposes only.
+# To be updated
+- Donut chart adapted from Chart.js.
 - Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
 - Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
 
 ---
 
-
 ## Limitations and Future Work
+# To be updated
 ### Limitations
 
 - Limited trail details (e.g., no live trail conditions).
@@ -94,7 +116,6 @@ elmo-hikes/
 - Create a dark mode for better usability in low-light conditions.
 
 ---
-
 
 ## License
 
