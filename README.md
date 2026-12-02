@@ -1,8 +1,8 @@
-# Evergrow: Financial Tracker
+# SaveSum: Financial Tracker
 
 ## Overview
 
-Evergrow is a client-side JavaScript web application that helps users track their money in a safe a secure place. Users can create personal portfolios where they can add, edit, and categorize incomes and expenses. The app displays a simple, clear list of added incomes and expenses and generates graphs to represent past, current, and projected savings. Users can create multiple portfolios, set spending limits, and receive spending notifications all in one place.
+SaveSum is a client-side JavaScript web application that helps users track their money in a safe a secure place. Users can create personal portfolios where they can add, edit, and categorize incomes and expenses. The app displays a simple, clear list of added incomes and expenses and generates graphs to represent past, current, and projected savings. Users can create multiple portfolios, set spending limits, and receive spending notifications all in one place.
 
 Developed for the COMP 1800 course, this project applies User-Centred Design practices and agile project management, and demonstrates integration with Firebase backend services for storing user favorites.
 
@@ -26,6 +26,7 @@ Developed for the COMP 1800 course, this project applies User-Centred Design pra
 - **Build Tool**: [Vite](https://vitejs.dev/)
 - **Backend**: Firebase for hosting
 - **Database**: Firestore
+- **Libraries**: Chart.js
 
 ---
 
@@ -39,25 +40,46 @@ To run the application locally:
 4.  Open your browser and visit the local address shown in your terminal (usually `http://localhost:5173` or similar).
 
 Once the application is running:
-# To be updated
-1.  Browse the list of hiking trails displayed on the main page.
-2.  Click the heart icon (or similar) to mark a trail as a favorite.
-3.  View your favorite hikes in the favorites section.
+1.  Sign up or log in to SaveSum.
+2.  Add a transaction to get started.
+3.  View your transactions in a simple manner.
 
 ---
 
 ## Project Structure
-# To be updated
 ```
 
-elmo-hikes/
+1800_202630_DTC01/
 ├── src/
-│   ├── main.js
-├── styles/
-│   └── style.css
+│   ├── components/
+│   │   ├── accordion-menu.js
+│   │   ├── donut-chart.js
+│   │   ├── side-navbar.js
+│   │   ├── site-footer.js
+│   │   └── site-navbar.js
+│   ├── styles/
+│   │   └── style.css
+│   ├── addExpense.js
+│   ├── addIncome.js
+│   ├── addTransaction.js
+│   ├── app.js
+│   ├── authentication.js
+│   ├── editExpense.js
+│   ├── editIncome.js
+│   ├── expenses.js
+│   ├── finances.js
+│   ├── firebaseConfig.js
+│   ├── loginSignup.js
+│   └── main.js
 ├── public/
-├── images/
+├── addTransaction.html
+├── editExpense.html
+├── editIncome.html
+├── expenses.html
+├── finances.html
 ├── index.html
+├── login.html
+├── overview.html
 ├── package.json
 ├── README.md
 ```
@@ -74,7 +96,7 @@ elmo-hikes/
 
 ## Acknowledgments
 # To be updated
-- Trail data and images are for demonstration purposes only.
+- Donut chart adapted from Chart.js.
 - Code snippets were adapted from resources such as [Stack Overflow](https://stackoverflow.com/) and [MDN Web Docs](https://developer.mozilla.org/).
 - Icons sourced from [FontAwesome](https://fontawesome.com/) and images from [Unsplash](https://unsplash.com/).
 
