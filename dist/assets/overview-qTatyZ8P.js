@@ -1,4 +1,4 @@
-import"./firebaseConfig-CBRbET56.js";/* empty css              */import"./app-CVTU23q0.js";import"./side-navbar-ClUECaIb.js";import"./bootstrap.esm-DaEkWMWd.js";import"./authentication-B-awVUYD.js";class o extends HTMLElement{connectedCallback(){this.innerHTML=`
+import"./firebaseConfig-CBRbET56.js";/* empty css              */import"./app-C_D7bz1h.js";import"./side-navbar-ClUECaIb.js";import"./bootstrap.esm-DaEkWMWd.js";import"./authentication-B-awVUYD.js";class o extends HTMLElement{connectedCallback(){this.innerHTML=`
     <section class="mt-5">
         <div class="accordion rounded-4 overflow-hidden shadow-sm" id="accordionPanelsStayOpenExample">
             <div class="accordion-item border-0 border-bottom">
