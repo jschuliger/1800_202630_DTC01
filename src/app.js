@@ -48,36 +48,48 @@ let currentDate = new Date();
 currentDate.setDate(1);
 
 function displayMonth() {
+  const monthElement = document.getElementById("month");
+
+  if (!monthElement) return;
+
   const currentMonth = currentDate.toLocaleString("default", {
     month: "long",
     year: "numeric",
   });
-  document.getElementById("month").textContent = currentMonth;
+
+  monthElement.textContent = currentMonth;
 }
 displayMonth();
+
 
 function switchMonth() {
   const leftArrow = document.getElementById("left-arrow");
   const rightArrow = document.getElementById("right-arrow");
 
+  if (!leftArrow || !rightArrow) {
+    return;
+  }
+
   leftArrow.addEventListener("click", () => {
     currentDate.setMonth(currentDate.getMonth() - 1);
     displayMonth();
     setValues();
-    const selectedType = document.querySelector(
-      "#donut-type input:checked",
-    ).value;
-    setDonutChart(selectedType);
+    const selectedType = document.querySelector("#donut-type input:checked");
+
+    if (selectedType) {
+      setDonutChart(selectedType.value);
+    }
   });
 
   rightArrow.addEventListener("click", () => {
     currentDate.setMonth(currentDate.getMonth() + 1);
     displayMonth();
     setValues();
-    const selectedType = document.querySelector(
-      "#donut-type input:checked",
-    ).value;
-    setDonutChart(selectedType);
+    const selectedType = document.querySelector("#donut-type input:checked");
+
+    if (selectedType) {
+      setDonutChart(selectedType.value);
+    }
   });
 }
 switchMonth();
@@ -209,14 +221,30 @@ async function setDonutChart(type = "incomes") {
   }
 
   // Radio button functionality for donut chart
-  document.getElementById("donut-type").addEventListener("change", (event) => {
-    setDonutChart(event.target.value);
-  });
+  const donutType = document.getElementById("donut-type");
+
+  if (donutType && !donutType.dataset.listenerAdded) {
+    donutType.dataset.listenerAdded = "true";
+
+    donutType.addEventListener("change", (event) => {
+      setDonutChart(event.target.value);
+    });
+  }
 }
 
 // Set all inital values for accordion dropdown menu
 async function setValues() {
-  if (!document.getElementById("net-worth")) return;
+  const netWorth = document.getElementById("net-worth");
+  const accordionIncomes = document.getElementById("accordion-incomes");
+  const accordionExpenses = document.getElementById("accordion-expenses");
+  const incomesBody = document.getElementById("accordion-incomes-body");
+  const expensesBody = document.getElementById("accordion-expenses-body");
+
+  // Not on Overview page
+if (!netWorth) {
+  return;
+}
+
   let incomeData = await getData("incomes");
   let expenseData = await getData("expenses");
 
@@ -232,17 +260,22 @@ async function setValues() {
   expenseData.forEach((expense) => {
     netExpense += expense.amount;
   });
-  let netWorth = netIncome - netExpense;
+  let netWorthAmount = netIncome - netExpense;
   // Set net worth amount
 
-  document.getElementById("net-worth").textContent =
-    `$${(netWorth / 100).toFixed(2)}`;
+  netWorth.textContent = `$${(netWorthAmount / 100).toFixed(2)}`;
 
-  if (!document.getElementById("accordion-incomes")) return;
-  document.getElementById("accordion-incomes").textContent =
-    `$${(netIncome / 100).toFixed(2)}`;
-  document.getElementById("accordion-expenses").textContent =
-    `$${(netExpense / 100).toFixed(2)}`;
+  if (
+    !accordionIncomes ||
+    !accordionExpenses ||
+    !incomesBody ||
+    !expensesBody
+  ) {
+    return;
+  }
+
+  accordionIncomes.textContent = `$${(netIncome / 100).toFixed(2)}`;
+  accordionExpenses.textContent = `$${(netExpense / 100).toFixed(2)}`;
 
   const totalIncomeByCategory = incomeData.reduce((accumulator, item) => {
     let { category, amount } = item;
@@ -252,8 +285,6 @@ async function setValues() {
     accumulator[category] += amount;
     return accumulator;
   }, {});
-  const incomesBody = document.getElementById("accordion-incomes-body");
-  const expensesBody = document.getElementById("accordion-expenses-body");
   incomesBody.innerHTML = "";
   expensesBody.innerHTML = "";
   for (const [key, value] of Object.entries(totalIncomeByCategory)) {
